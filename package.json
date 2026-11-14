@@ -1,0 +1,12 @@
+{
+  "name": "wamover",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WaMover website - wamover.gurubox.ai",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve"
+  }
+}
