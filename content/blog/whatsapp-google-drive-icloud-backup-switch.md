@@ -1,74 +1,64 @@
 ---
-title: Why your Google Drive WhatsApp backup won’t restore on iPhone (and what does work)
-seoTitle: Can You Restore a WhatsApp Google Drive Backup on iPhone?
-description: Your WhatsApp backup is sitting in Google Drive, but the iPhone only offers iCloud. Here’s why WhatsApp backups can’t cross between Android and iPhone, and the ways that actually move your chats.
+title: Can you restore a WhatsApp backup from Google Drive to iPhone?
+seoTitle: Restore a WhatsApp Backup from Google Drive to iPhone
+description: WhatsApp on iPhone can’t restore a Google Drive backup directly. Learn how to recover it on Android first and protect your existing chats before transferring.
 date: 2026-11-11
-category: Backups
-summary: WhatsApp backups are tied to the platform that made them. Android backs up to Google Drive and only restores on Android; iPhone backs up to iCloud and only restores on iPhone. WhatsApp can’t restore one on the other. To switch platforms you need a phone-to-phone transfer, either WhatsApp’s official one during setup or a desktop tool like WaMover.
+updated: 2026-12-02
+category: Backup & restore
+summary: No. WhatsApp on iPhone cannot natively restore a Google Drive backup. Restore the backup in WhatsApp on a compatible Android phone first, then transfer the recovered chats from that phone to your iPhone.
 ---
 
-It feels like it should work. Your WhatsApp is backed up. It’s in the cloud. You’re signed in with the same number. So why does your new iPhone act like you’ve never used WhatsApp?
+| Your situation | What to do |
+|---|---|
+| Your old Android still shows the chats | Use that phone as the source. Skip cloud restore if it already has the history and media you need. |
+| You only have a Google Drive backup | Restore it on a usable Android phone with the original Google Account and WhatsApp number. Confirm your chats are there before transferring. |
+| Your iPhone is already set up | Check WhatsApp’s in-app transfer from Android. If WhatsApp is already active on the iPhone, back up its chats before removing the app. The direct transfer cannot merge the histories. Move to iOS requires device setup. |
 
-The short version is that a WhatsApp backup isn’t one universal file. It’s two different things depending on which phone made it.
+## Before you restore, re-register or erase anything
 
-## Two platforms, two backup systems
+- Keep the Android phone and its WhatsApp data intact if you still have them. Compare the chats you can see with the backup date. A restore only recovers what was in the backup.
+- Preserve chats and media you need from any phone already using the number. Re-registering the number on Android can interrupt access on your current phone. WhatsApp’s in-app Android-to-iPhone transfer does not merge the two histories. Back up the chats on the iPhone and check what you can recover before uninstalling WhatsApp there. Export critical chats if you need readable copies. Exports cannot be imported as chat history.
+- While recovering missing chats, avoid making a fresh Google backup from an empty or incomplete history. Each new Google Account backup replaces the previous one.
+- If you choose Move to iOS on an already set-up iPhone, first back up the iPhone and confirm you can recover its apps, photos and other important data. Erasing it deletes local content. An iPhone backup does not merge its old WhatsApp history into the incoming Android history.
 
-| | Android | iPhone |
-|---|---|---|
-| Where WhatsApp backs up | Google Drive (your Google account) | iCloud (your Apple Account) |
-| Can restore on Android? | Yes | No |
-| Can restore on iPhone? | No | Yes |
+## Restore the Google backup on Android
 
-WhatsApp on Android only knows how to read Google Drive backups. WhatsApp on iPhone only knows how to read iCloud backups. The data inside is also stored differently on each system. There is no button that converts one into the other, and WhatsApp doesn’t offer one.
+You need a compatible Android phone you can use as your WhatsApp source, access to the Google Account that created the backup, and the original WhatsApp number with a way to verify it. Allow enough storage for the restored data and have the two-step verification PIN if prompted. For an [end-to-end encrypted backup](https://faq.whatsapp.com/490592613091019/?cms_platform=android), you need the passkey, backup password or 64-digit encryption key used to protect that backup.
 
-Your chats are end-to-end encrypted in transit, and backups can be end-to-end encrypted too if you turned that on. That protects you. It also means there’s no back door where WhatsApp could quietly “move” your history between clouds for you.
+1. Add the original Google Account to Android and install WhatsApp, or reinstall it only after protecting any existing data on that device.
+2. Verify the same number and choose **Restore** when WhatsApp offers the backup. If the backup is missing, stop and check the account, number and backup availability before proceeding.
+3. Open several important chats and wait for the media you need to finish restoring. Keep the Android phone until you’ve checked the transferred history on the iPhone.
 
-## So how do people switch phones without losing chats?
+A [Google Account backup](https://faq.whatsapp.com/407643231403807/?cms_platform=android) is a restore source for WhatsApp on Android. The [Android restore](https://faq.whatsapp.com/618575946635920/?cms_platform=android) makes that history available on a phone, which then becomes the source for a separate device-to-device transfer. Copying the backup into iCloud does not make WhatsApp for iPhone recognize it.
 
-The answer is to skip the cloud entirely and go **phone to phone**. There are two ways to do that.
+## Transfer the recovered history to iPhone
 
-### The official phone-to-phone transfers
+- WhatsApp documents [in-app transfer from Android to iPhone](https://faq.whatsapp.com/686469079565350/) for Android 10 or later and iOS 15.5 or later, with current WhatsApp versions, the same number and both phones on Wi-Fi. Start on Android before registering WhatsApp on the iPhone. If it’s already active there, read the data protection steps above before uninstalling it.
+- Apple’s [Move to iOS](https://support.apple.com/en-us/118670) can include WhatsApp messages and media during iPhone setup. Review the [after-setup guide](/blog/transfer-whatsapp-android-to-iphone-after-setup) before deciding whether to erase the iPhone.
+- Once the chats are visible on the iPhone, you can create a fresh iCloud WhatsApp backup there.
 
-- **Android to iPhone:** Apple’s **Move to iOS** app, during the iPhone’s first setup. The iPhone must be new or erased.
-- **iPhone to Android:** WhatsApp’s **Transfer chats to Android**, typically during the Android phone’s first setup. WhatsApp says the Android phone should be new or factory reset.
+See the [WaMover Android-to-iPhone product page](/android-to-iphone) for the Windows download and device questions, or browse the [WhatsApp transfer guides](/blog) for other switching scenarios.
 
-Both are free and work well when the timing is right. The catch is the word *setup*. If your new phone is already up and running, see our guides for [Android to iPhone after setup](/blog/transfer-whatsapp-android-to-iphone-after-setup) and [iPhone to Android after setup](/blog/transfer-whatsapp-iphone-to-android-after-setup).
+## If you don’t have a usable source or backup
 
-### A desktop tool
+If you can reach your Google backup but have no usable Android phone, you’ll need access to a compatible Android device before using the documented restore-and-transfer path. If the source phone has no recoverable history and the backup is missing, overwritten or inaccessible with your credentials, these official methods cannot recover the missing chats. Keep any remaining copy while checking your options.
 
-Tools like WaMover connect both phones to a Windows computer and move the chat history over USB. Because they don’t depend on the setup screens, they work with phones that are already set up, in either direction.
-
-[[cta]]
-
-## What if the old phone is gone?
-
-This is the hard case, and it’s worth being straightforward: if your old phone is lost, broken beyond repair, or already reset, and your only copy is a cloud backup on the *other* platform, there is no official way to bring those chats into WhatsApp on the new phone.
-
-What you can still do:
-
-- **Borrow a phone from the same platform.** Restore your Google Drive backup on any Android phone (or your iCloud backup on any iPhone) using your number. Once the chats are back on a working phone of the original type, you can do a phone-to-phone transfer.
-- **Check for a local backup.** Android phones keep a local WhatsApp backup in internal storage, which can sometimes be copied off.
-
-## Before you switch: a 2-minute safety routine
-
-1. **Make a fresh backup on the old phone.** Android: **Settings › Chats › Chat backup › Back up**. iPhone: **Settings › Chats › Chat Backup › Back Up Now**. It won’t restore on the other platform, but it protects you if something goes wrong.
-2. **Don’t reset or trade in the old phone yet.** It’s your source for the phone-to-phone transfer.
-3. **Update WhatsApp on both phones** before you start.
+**Official documentation reviewed December 2, 2026.** This guide is based on the linked documentation. The restore and transfer were not tested on phones for this update.
 
 ## Frequently asked questions
 
-### Can I download my WhatsApp backup from Google Drive to my computer?
+### Can I restore a Google Drive WhatsApp backup directly on iPhone?
 
-Google Drive stores WhatsApp backups as hidden app data, so you can see how much space they take but not download or open them like normal files.
+No. Restore the Google backup in WhatsApp on Android first, then move the recovered history from Android to iPhone.
 
-### Can I restore an iCloud WhatsApp backup on a Samsung?
+### Do I need the original Android phone?
 
-No. iCloud WhatsApp backups only restore on an iPhone. To move to Samsung, do a phone-to-phone transfer from the iPhone.
+No, if you can restore a valid backup on another compatible Android phone using the original Google Account, the same number and any required backup credential. If your old phone still shows the chats, you can use it directly.
 
-### Will a WhatsApp backup move with my phone number?
+### Can I keep both the existing iPhone chats and the Android history in WhatsApp?
 
-No. Your number lets you sign in, but the history comes from a backup or a transfer, not from the number itself.
+WhatsApp says its in-app Android-to-iPhone transfer cannot merge the two histories. Preserve important iPhone chats before removing the app or attempting a transfer.
 
-### Does WhatsApp keep my messages on its servers?
+### What about an iCloud backup when moving to Android?
 
-No. WhatsApp delivers messages and then keeps them on your devices, not on its servers. That’s why backups and transfers matter when you change phones.
+WhatsApp on Android doesn’t directly restore the iPhone’s iCloud chat backup. Use an iPhone with the chats as the source and follow the [iPhone-to-Android guide](/blog/transfer-whatsapp-iphone-to-android-after-setup).

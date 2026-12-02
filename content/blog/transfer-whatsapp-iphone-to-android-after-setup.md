@@ -1,86 +1,63 @@
 ---
-title: Switching to Samsung or Pixel? How to move WhatsApp after the phone is set up
-seoTitle: Transfer WhatsApp iPhone to Android After Setup (Samsung, Pixel)
-description: Moved from iPhone to a Samsung or Pixel and your WhatsApp chats stayed behind? When the official transfer works, and how to move chats without wiping the new phone.
+title: How to transfer WhatsApp from iPhone to Android after setup
+seoTitle: How to Transfer WhatsApp from iPhone to Android After Setup
+description: Check WhatsApp’s in-app transfer, Android Switch or Samsung Smart Switch after setup, and protect existing Android chats before importing.
 date: 2026-11-12
+updated: 2026-12-02
 category: iPhone to Android
-summary: WhatsApp’s official iPhone-to-Android transfer is free, but WhatsApp says the Android phone should be new or factory reset, and on many phones the option only appears during first setup. If your Samsung or Pixel is already set up, you can either factory reset it and redo setup, or use a desktop tool like WaMover to move the chats with the phone as it is.
+summary: WhatsApp offers a direct iPhone-to-Android transfer over Wi-Fi. Start on the iPhone before activating WhatsApp on Android. Google also documents cable import after setup on some devices through Android Switch or Samsung Smart Switch.
 ---
 
-Switching from iPhone to Android is more common than it used to be, and it’s mostly painless now. Contacts, photos and calendars come across without much fuss. WhatsApp is the exception people trip over.
+| Your Android phone or WhatsApp status | What to check |
+|---|---|
+| Android is set up and WhatsApp is unregistered | Check WhatsApp’s in-app transfer on the iPhone. |
+| You copied data wirelessly during setup using a QR code | Check Android Switch for **Transfer WhatsApp Chats**. Google documents a separate cable step for WhatsApp. |
+| You skipped the initial copy | Look for a setup-copy option in Settings or a notification. Google describes a 3–7 day window after skipping the initial copy. Availability varies and some devices require a reset. |
+| WhatsApp is already active on Android | Preserve existing chats first. WhatsApp’s direct transfer cannot merge histories, and Google warns that cable import can overwrite new messages. |
 
-If your new Galaxy or Pixel is already set up and your WhatsApp is empty, here’s what you can do.
+## Before you connect the phones
 
-## How the official iPhone-to-Android transfer works
+Keep your old iPhone and check that it still shows the chats you need. Confirm you can verify the same WhatsApp number on Android. Preserve any existing destination chats and media before importing or re-registering. Export key conversations if you need readable copies. Exports cannot be imported or merged into the transferred history.
 
-WhatsApp has a built-in option for this. On the iPhone it lives under **Settings › Chats › Transfer chats to Android**. You scan a QR code (or connect a cable) from the Android phone, and the history comes across directly. No Google Drive or iCloud involved.
+## Use WhatsApp’s in-app transfer over Wi-Fi
 
-The catch is *when* the Android phone accepts that transfer. As of November 2026, WhatsApp’s help pages list these conditions:
+[WhatsApp announced iPhone-to-Android chat transfer](https://blog.whatsapp.com/new-feature-roundup-free-up-space-multiple-accounts-cross-platform-transfer-and-more). Its [direction-specific instructions](https://faq.whatsapp.com/1295296267926284/) require Android 6 or later, current WhatsApp versions, stable Wi-Fi and the same number. WhatsApp Business is excluded from this route.
 
-- The **same phone number** on both phones.
-- An Android phone that is **new or factory reset**. WhatsApp’s troubleshooting page asks for Android 10 or later.
-- **iOS 15.5 or later** on the iPhone, and the latest WhatsApp on both phones.
-- WhatsApp **not yet activated** on the Android phone.
+1. Start **Transfer to Android** under WhatsApp’s chat transfer settings on the iPhone.
+2. When the iPhone has prepared your chats, open WhatsApp on Android and verify the same number. Allow the phones to connect. Scan the QR code displayed on Android with the iPhone camera and follow the prompts.
+3. Check key messages and media on Android before deleting anything on the iPhone.
 
-Google adds that the exact process varies by phone, and that it can require a factory reset on a phone that’s already set up. On Pixel and Samsung phones the transfer is typically offered during the **Copy apps & data** step of first setup.
+If WhatsApp is already active on Android, WhatsApp says to uninstall the destination app first. This deletes chats saved there. Back them up and verify what you can recover before uninstalling. The direct transfer cannot merge the histories.
 
-## What if you skipped that step?
+## Use Android Switch or Samsung Smart Switch with a cable
 
-You have two options that actually put your chats inside WhatsApp on the Android phone.
+For this route, Google says to leave WhatsApp unopened on Android until after the copy.
 
-| Option | Keeps your Android phone as it is? | Cost |
-|---|---|---|
-| Factory reset Android, redo setup, use the official transfer | No | Free, but you redo setup |
-| Desktop tool such as WaMover | Yes | Needs a Windows PC and two USB cables |
+1. In Android Settings, look for **Android Switch** or a prompt to finish copying data. On a supported Samsung Galaxy, look for **Smart Switch** under **Accounts and backup**, then the option to transfer data for device setup. Menu names and availability vary by manufacturer and Android version.
+2. Have a Google Account and a data cable that fits both phones, or an adapter. Connect the phones when prompted. Unlock the iPhone and approve **Trust** and any PIN prompt.
+3. Follow the WhatsApp prompts. Scan the QR code shown on Android using the iPhone camera. If scanning fails, look for **Transfer to Android** under WhatsApp’s chat transfer settings on the iPhone.
+4. Wait until the copy finishes, then open WhatsApp on Android and verify the same number. Check important chats and media before wiping your iPhone.
 
-### Option 1: Factory reset and use the official transfer
+See [Google’s WhatsApp transfer instructions](https://support.google.com/android/answer/14669513?co=GENIE.Platform%3DiOS&hl=en) for the branches based on how you copied data. [Samsung’s Smart Switch instructions](https://www.samsung.com/us/support/answer/ANS10007653/) also show the cable option for WhatsApp.
 
-1. Back up anything on the Android phone you don’t want to lose (photos to Google Photos, for example).
-2. Factory reset: **Settings › General management › Reset › Factory data reset** on Samsung, or **Settings › System › Reset options › Erase all data** on Pixel.
-3. Go through setup again. At **Copy apps & data**, connect the iPhone with a USB-C to Lightning (or USB-C to USB-C) cable and follow the prompts.
-4. When prompted, open WhatsApp on the iPhone and scan the QR code shown on the Android phone, or follow the on-screen steps.
-5. Finish setup, open WhatsApp on Android, and sign in with the same number.
+## If the WhatsApp option is missing
 
-It’s free, and when the conditions line up, it works well. The downside is obvious: everything you set up on the Android phone gets wiped.
+Check the device’s setup-copy settings, try a data-capable cable and keep the iPhone unlocked so the trust prompt can appear. Managed phones may also have restrictions. If the option is still missing after WhatsApp has been opened or the setup-copy window has expired, Google says a reset may be required on some devices for its setup-copy route. Check WhatsApp’s separate in-app route before deciding whether to reset. Confirm the device-specific steps and back up your Android apps, files and chats before choosing a reset. A factory reset erases local data. During setup, choose to copy from an iPhone and follow the cable transfer prompts.
 
-### Option 2: Move the chats with a desktop tool
+For the Windows download and device questions, see the [WaMover iPhone-to-Android product page](/iphone-to-android).
 
-A desktop tool connects both phones to a computer and moves the data outside the phone’s setup process. That’s why it works with a phone you’ve already been using.
-
-With WaMover:
-
-1. Install [WaMover](/download) on a Windows 10 or 11 PC.
-2. Plug in the iPhone and the Android phone. Tap **Trust** on the iPhone; on Android, allow the USB connection (choose **File transfer** if asked).
-3. Choose **iPhone to Android** and start the move.
-4. Follow the prompts on each phone and keep both unlocked and connected.
-5. Open WhatsApp on Android and sign in with the same number.
-
-[[cta]]
-
-## What doesn’t come across, whichever method you use
-
-According to WhatsApp, a few things stay behind on any iPhone-to-Android move with the official tools: your display name (you set it again), status updates, peer-to-peer payment messages, and media received through WhatsApp Channels. Call history is also handled differently across platforms. Plan to set your profile again after the move.
-
-## A few Android-switcher tips that save headaches
-
-- **Turn off iMessage before you move your SIM.** Otherwise, texts from iPhone users can keep going to iMessage instead of your new phone. On the iPhone: **Settings › Apps › Messages**, then switch off iMessage. If you no longer have the iPhone, Apple has a web page to deregister your number.
-- **Use a cable that carries data.** The USB-C cable in the Samsung or Pixel box is a safe choice. Some cheap cables only charge, and the computer won’t see the phone.
-- **Keep the iPhone for a week.** Don’t reset or trade it in until you’ve checked that the conversations you care about made it.
+**Official documentation reviewed December 2, 2026.** The steps were not tested on phones for this update.
 
 ## Frequently asked questions
 
-### Can I transfer WhatsApp from iPhone to Samsung without a factory reset?
+### Can I move WhatsApp to Samsung or Pixel without a factory reset?
 
-Not with the official method in most cases, since WhatsApp asks for a new or reset Android phone. A desktop tool like WaMover moves the chats to a Samsung Galaxy that’s already set up.
+Check WhatsApp’s in-app route on a compatible device. For a cable import through Smart Switch or Android Switch, the device and its setup history determine whether a reset is needed.
 
-### Can I restore my iCloud WhatsApp backup on Android?
+### Will an import keep my new Android chats?
 
-No. WhatsApp restores iCloud backups only on iPhone and Google Drive backups only on Android. To go across, the transfer has to be phone to phone. More on this in [why backups don’t cross platforms](/blog/whatsapp-google-drive-icloud-backup-switch).
+WhatsApp’s direct transfer cannot merge the histories. Google warns that its cable import can overwrite new messages. Preserve anything you need from Android before transferring.
 
-### Does Smart Switch move WhatsApp?
+### Can I restore an iCloud WhatsApp backup on Android?
 
-Samsung Smart Switch can hand off to WhatsApp’s own transfer during setup on supported Galaxy phones, so the same new-or-reset conditions apply. It doesn’t move WhatsApp chats on a Galaxy that’s already set up.
-
-### My Android phone already has WhatsApp chats on it. What happens to them?
-
-With the official method, WhatsApp needs to be fresh on the Android phone, so existing chats there would be replaced. If you use a desktop tool, check its instructions before you start, and back up any chats on the new phone you want to keep.
+WhatsApp on Android cannot restore the iCloud backup directly. Use an iPhone that has your chats as the transfer source. See the [cloud backup guide](/blog/whatsapp-google-drive-icloud-backup-switch) for the difference between restoring and transferring.

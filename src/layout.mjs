@@ -40,7 +40,7 @@ export function downloadButtons({ secondary = true, size = '' } = {}) {
   </div>`;
 }
 
-export const ctaBox = (title = 'Move your WhatsApp chats with WaMover', text = 'Connect both phones to your Windows PC and move your chat history between iPhone and Android, in either direction.') => `
+export const ctaBox = (title = 'Get WaMover for Windows', text = 'See the installer details and check your phones before trying WaMover.') => `
 <aside class="wm-cta-box">
   <div class="wm-cta-box-text">
     <p class="wm-h2">${title}</p>
@@ -133,10 +133,10 @@ export const faqHtml = (faqs) => `<div class="wm-faq">${faqs.map((f) => `<detail
 
 export const appSchema = () => ({
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'WaMover',
-  applicationCategory: 'UtilitiesApplication', operatingSystem: 'Windows 10, Windows 11',
+  applicationCategory: 'UtilitiesApplication', operatingSystem: site.app.windows.requirements,
   softwareVersion: site.app.version, datePublished: site.app.released, fileSize: site.app.windows.size,
   downloadUrl: site.url + '/download', url: site.url + '/',
-  description: 'Desktop app that moves WhatsApp chat history between iPhone and Android phones in either direction, with both phones connected to the computer.',
+  description: 'Windows desktop app intended for WhatsApp transfers between iPhone and Android.',
   publisher: { '@type': 'Organization', name: site.company, url: site.url },
 });
 
