@@ -13,8 +13,8 @@ export default {
     windows: {
       // 站内统一走 /download/windows，由 vercel.json 跳转到 GitHub Releases 的真实文件
       href: '/download/windows',
-      size: '253 MB',
-      requirements: 'Windows 10 or 11 (64-bit)',
+      size: '264.85 MB',
+      requirements: '64-bit Windows',
       sha256: '43c71c898a3b8dce92862031fa783aec4e44550008f726c8ab32df799d6b79c1',
     },
     mac: {
@@ -26,6 +26,6 @@ export default {
   // 文章署名。建议换成真实员工的名字和简介（真人署名对 SEO / AI 引用更有利）
   author: {
     name: 'The WaMover Support Team',
-    bio: 'We build WaMover and test WhatsApp moves between iPhones and Android phones by hand. These guides combine that hands-on testing with what WhatsApp, Apple and Google say in their own help pages.',
+    bio: 'The WaMover Support Team publishes guides to WhatsApp backups and phone switches using documentation from WhatsApp, Apple and Google.',
   },
 };

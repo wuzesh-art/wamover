@@ -3,21 +3,22 @@ title: Move to iOS not showing WhatsApp? Here’s why, and what to do
 seoTitle: Move to iOS Not Showing WhatsApp? 7 Causes and Fixes
 description: You open Move to iOS, get to the list of data to transfer, and WhatsApp simply isn’t there. Here are the seven reasons this happens, in the order worth checking, and what to do if none of them fix it.
 date: 2026-11-13
+updated: 2026-12-02
 category: Troubleshooting
-summary: WhatsApp usually goes missing from Move to iOS because the iPhone is already set up, WhatsApp is out of date on one phone, the phones are on different networks, or you’re using WhatsApp Business or a cloned/dual WhatsApp. Check those first. If your iPhone is already set up and you don’t want to erase it, Move to iOS can’t help, and a desktop tool is the alternative.
+summary: Check whether the iPhone is still at setup, which WhatsApp app you’re using, and whether both phones can connect. If your iPhone is already set up, check WhatsApp’s separate in-app transfer before considering an erase.
 ---
 
 There’s a particular kind of frustration in getting all the way to the Move to iOS data screen, seeing Contacts, Messages, Photos… and no WhatsApp.
 
-The good news is that the cause is almost always one of a handful of things, and most take a minute to check. Work through them in order. The first two account for the majority of cases.
+Start with the iPhone setup screen and the WhatsApp version on Android.
 
 ## 1. The iPhone has already been set up
 
-This is the big one. Move to iOS only offers WhatsApp during the iPhone’s *first* setup, on the **Apps & Data** screen, via **Move Data from Android**. If your iPhone is already up and running, there is no way to open that screen without erasing the phone.
+This is the big one. Move to iOS only offers WhatsApp during setup on a new or erased iPhone, on Apple’s **Transfer Your Apps & Data** screen, under **From Android**. If your iPhone is already up and running, there is no way to open that screen without erasing the phone.
 
 **How to tell:** if you can see your iPhone’s home screen, you’re past the point where Move to iOS can transfer WhatsApp.
 
-**What to do:** either erase the iPhone (**Settings › General › Transfer or Reset iPhone › Erase All Content and Settings**) and redo setup, or use a desktop tool that works on a set-up iPhone. We cover both in [moving WhatsApp after your iPhone is set up](/blog/transfer-whatsapp-android-to-iphone-after-setup).
+**What to do:** check [WhatsApp’s in-app transfer](/blog/transfer-whatsapp-android-to-iphone-after-setup) first. Preserve any active iPhone WhatsApp history before removing the app. If you choose to erase the iPhone to run Move to iOS again, back up its data and verify what you can recover before erasing.
 
 ## 2. WhatsApp is out of date on one of the phones
 
@@ -25,11 +26,11 @@ Move to iOS can only see WhatsApp if the installed version supports the migratio
 
 **What to do:** on Android, open Google Play, search WhatsApp and tap **Update**. If the iPhone is still at setup, you can’t update its WhatsApp yet, and that’s fine; the Android side is the one that matters at this stage. Then close Move to iOS fully and start again.
 
-## 3. The phones aren’t on the same network
+## 3. The transfer connection was interrupted
 
-Move to iOS creates a direct connection between the phones. If the Android phone is on a different Wi-Fi network, on mobile data, or on a network that blocks device-to-device traffic (common in offices, hotels and universities), the transfer can start but skip WhatsApp, or fail outright.
+Move to iOS creates a temporary Wi-Fi network. If the Android phone switches networks or uses mobile data during the copy, the connection can fail.
 
-**What to do:** put both phones on the same home Wi-Fi. If that’s not possible, connect the Android phone to the iPhone’s temporary network when Move to iOS prompts you. Turn off any VPN on the Android phone.
+**What to do:** join the iPhone’s temporary Wi-Fi network when Move to iOS prompts you. If the connection keeps dropping, Apple suggests turning off mobile data on Android. Compatible phones can also connect over USB-C.
 
 ## 4. You’re using WhatsApp Business, a clone, or “Dual Messenger”
 
@@ -39,7 +40,7 @@ Phones from Samsung, Xiaomi and others let you run a second copy of WhatsApp (Du
 
 ## 5. The Android version is too old
 
-As of November 2026, WhatsApp asks for Android 5 or later on the old phone and iOS 15.5 or later on the iPhone. Most phones from the last decade clear that bar, but a very old Android phone may not.
+Check whether your Android phone can install the current WhatsApp and Move to iOS apps. The separate WhatsApp in-app transfer lists Android 10 and iOS 15.5 as its minimums.
 
 **What to do:** check **Settings › About phone › Software information** on Android. If it’s below the minimum and can’t be updated, the official route isn’t available.
 
@@ -59,23 +60,19 @@ Sometimes the app simply gets stuck in a bad state after a failed attempt.
 
 | Check | Fix |
 |---|---|
-| iPhone already set up? | Erase it, or use a desktop tool |
+| iPhone already set up? | Check WhatsApp’s in-app transfer |
 | WhatsApp up to date on Android? | Update from Google Play |
-| Same Wi-Fi network? | Use home Wi-Fi, turn off VPN |
-| Standard WhatsApp, not a clone? | Move the account to the main app |
-| Android 5+ / iOS 15.5+? | Update the OS if possible |
+| Connection interrupted? | Join the iPhone’s temporary network when prompted |
+| Business or a cloned app? | Check the app’s transfer support before changing accounts |
+| Can the phones run the required apps? | Check for app and OS updates |
 | Both phones charging, battery saver off? | Plug in, disable power saving |
 | Tried a clean restart? | Force stop the app and restart |
 
 ## If none of this works
 
-At this point you have two realistic choices.
+If the iPhone is still at setup, check [Apple’s Move to iOS troubleshooting](https://support.apple.com/en-us/118670). If setup is complete, see [WhatsApp’s separate in-app transfer](https://faq.whatsapp.com/686469079565350/) for eligibility and the after-setup guide above for chat protection.
 
-**Keep trying the official way.** If the iPhone is still at setup, it’s free, and some people succeed on the third or fourth attempt after fixing the network.
-
-**Move the chats another way.** If the iPhone is already set up, or you’ve spent an evening on this and want it done, a desktop tool like WaMover moves the chats over USB through a Windows PC. Nothing about Wi-Fi, setup screens, or the Move to iOS list matters for that route.
-
-[[cta]]
+**Official documentation reviewed December 2, 2026.** The steps were not tested on phones for this update.
 
 ## Frequently asked questions
 
@@ -85,7 +82,7 @@ No. You have to tick WhatsApp on the list of data in Move to iOS, then tap **Sta
 
 ### Can I add WhatsApp to an iPhone after Move to iOS has finished?
 
-Not with Move to iOS. Once the iPhone finishes setup, you can’t run it again without erasing the phone.
+Move to iOS requires the iPhone setup screen. After setup, check WhatsApp’s separate in-app transfer. Start on Android before registering WhatsApp on iPhone. If it’s already active, back up existing chats before removing it. The two histories cannot be merged.
 
 ### Is it safe to retry Move to iOS several times?
 

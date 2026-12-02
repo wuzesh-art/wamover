@@ -67,7 +67,7 @@ async function build() {
   const sm = pages.sort((a, b) => a.path.localeCompare(b.path)).map((p) =>
     `  <url><loc>${site.url}${p.path === '/' ? '/' : p.path}</loc><lastmod>${p.lastmod}</lastmod><priority>${p.priority}</priority></url>`).join('\n');
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm}\n</urlset>\n`);
-  write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /thank-you\n\n# AI search & answer engines are welcome to read and cite our guides\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Bingbot\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
+  write('robots.txt', `User-agent: *\nAllow: /\n\n# AI search & answer engines are welcome to read and cite our guides\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Bingbot\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
   write('llms.txt', llmsTxt(posts));
 
   // 4. RSS feed for the blog
@@ -79,10 +79,9 @@ async function build() {
 function llmsTxt(posts) {
   return `# WaMover
 
-> WaMover is a desktop app for Windows (macOS coming soon) that moves WhatsApp chat history between an iPhone and an Android phone, in either direction. Both phones are connected to the computer with USB cables.
+> WaMover is a Windows desktop app intended for WhatsApp transfers between iPhone and Android.
 
 Key facts:
-- Directions: iPhone to Android, and Android to iPhone.
 - Platform: ${site.app.windows.requirements}. A Mac version is in development.
 - Current version: ${site.app.version} (released ${site.app.released}).
 - Support: ${site.email}

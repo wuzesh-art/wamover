@@ -15,11 +15,10 @@ const UPDATED = 'November 14, 2026';
 
 export default [
   simple('/about', 'About WaMover', 'About WaMover', 'Why we built WaMover, a Windows app for moving WhatsApp chats between iPhone and Android, and who is behind it.', `
-    <p>WaMover started with a simple, very common problem: someone buys a new phone, sets it up, and only then finds out that their WhatsApp history didn’t come with them. The official answer is often “erase the new phone and start again”. For a lot of people that’s not a real option.</p>
-    <p>So we built a tool for the moment after setup. Plug both phones into a Windows computer, pick the direction, and move the chats. No reset, no cloud upload.</p>
+    <p>WaMover started with a simple, very common problem: someone buys a new phone, sets it up, and only then finds out that their WhatsApp history didn’t come with them. Some setup-based transfer methods require erasing the destination, so it’s worth checking which official routes your phones offer.</p>
+    <p>We built WaMover for people exploring a Windows-based WhatsApp transfer. Check the official options for your phones and ask us about device compatibility before trying the app.</p>
     <h2>What we care about</h2>
     <ul>
-      <li><strong>Your chats stay yours.</strong> The move happens on your own computer.</li>
       <li><strong>Straight answers.</strong> If the free official method fits your situation, we’ll tell you so.</li>
       <li><strong>Real support.</strong> Every email to <a href="mailto:${site.email}">${site.email}</a> is read by a person.</li>
     </ul>
@@ -30,7 +29,7 @@ export default [
   simple('/contact', 'Contact support', 'Contact WaMover support', `Get help with WaMover. Email ${site.email} and a real person will reply.`, `
     <div class="wm-card wm-contact-card">
       <div class="wm-card-icon">${icon('mail')}</div>
-      <div><p class="wm-h2"><a href="mailto:${site.email}">${site.email}</a></p><p class="wm-muted">We usually reply within one business day.</p></div>
+      <div><p class="wm-h2"><a href="mailto:${site.email}">${site.email}</a></p></div>
     </div>
     <h2>Help us help you faster</h2>
     <p>Please include:</p>
