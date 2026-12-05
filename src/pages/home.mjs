@@ -21,6 +21,7 @@ export default {
       <p class="wm-eyebrow">For Windows · Mac coming soon</p>
       <h1 class="wm-hero" id="hero-title">WaMover for WhatsApp phone switches</h1>
       <p class="wm-lead">Get the WaMover Windows installer and check the transfer options for your phones.</p>
+      <p>Choose a transfer direction in the Windows app and check each phone’s connection before starting. See the <a href="/guide#steps">connection guide</a>.</p>
       ${downloadButtons()}
       <ul class="wm-checks wm-small">
         <li>${icon('check')}${site.app.windows.requirements}</li>
