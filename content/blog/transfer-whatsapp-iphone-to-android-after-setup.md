@@ -3,7 +3,7 @@ title: How to transfer WhatsApp from iPhone to Android after setup
 seoTitle: How to Transfer WhatsApp from iPhone to Android After Setup
 description: Check WhatsApp’s in-app transfer, Android Switch or Samsung Smart Switch after setup, and protect existing Android chats before importing.
 date: 2026-11-12
-updated: 2026-12-02
+updated: 2026-12-15
 category: iPhone to Android
 summary: WhatsApp offers a direct iPhone-to-Android transfer over Wi-Fi. Start on the iPhone before activating WhatsApp on Android. Google also documents cable import after setup on some devices through Android Switch or Samsung Smart Switch.
 ---
@@ -16,6 +16,10 @@ summary: WhatsApp offers a direct iPhone-to-Android transfer over Wi-Fi. Start o
 | WhatsApp is already active on Android | Preserve existing chats first. WhatsApp’s direct transfer cannot merge histories, and Google warns that cable import can overwrite new messages. |
 
 ## Before you connect the phones
+
+**Still unregistered?** Decide between the two routes before opening WhatsApp on Android. Google’s cable copy expects the app to stay closed. WhatsApp’s Wi-Fi handoff asks you to verify on Android after you start on iPhone.
+
+**Already registered?** Check the date and contents of your Android backup. Save newer messages and media separately before you change anything. If the new conversations need to stay inside WhatsApp, pause here. Restoring the iPhone history can replace them even if the initial device setup went smoothly.
 
 Keep your old iPhone and check that it still shows the chats you need. Confirm you can verify the same WhatsApp number on Android. Preserve any existing destination chats and media before importing or re-registering. Export key conversations if you need readable copies. Exports cannot be imported or merged into the transferred history.
 
@@ -31,6 +35,12 @@ If WhatsApp is already active on Android, WhatsApp says to uninstall the destina
 
 ## Use Android Switch or Samsung Smart Switch with a cable
 
+| Destination | Where to check after setup |
+|---|---|
+| Google Pixel or another phone with Android Switch | Check whether the setup copy still offers a WhatsApp import. A wireless setup copy alone may leave this step outstanding. |
+| Samsung Galaxy | Check Smart Switch for the iPhone cable workflow and a WhatsApp selection. A general photo import does not confirm chat import. |
+| Other Android devices | Check the manufacturer’s setup-copy options. If WhatsApp is absent, review the in-app route before considering a reset. |
+
 For this route, Google says to leave WhatsApp unopened on Android until after the copy.
 
 1. In Android Settings, look for **Android Switch** or a prompt to finish copying data. On a supported Samsung Galaxy, look for **Smart Switch** under **Accounts and backup**, then the option to transfer data for device setup. Menu names and availability vary by manufacturer and Android version.
@@ -44,9 +54,9 @@ See [Google’s WhatsApp transfer instructions](https://support.google.com/andro
 
 Check the device’s setup-copy settings, try a data-capable cable and keep the iPhone unlocked so the trust prompt can appear. Managed phones may also have restrictions. If the option is still missing after WhatsApp has been opened or the setup-copy window has expired, Google says a reset may be required on some devices for its setup-copy route. Check WhatsApp’s separate in-app route before deciding whether to reset. Confirm the device-specific steps and back up your Android apps, files and chats before choosing a reset. A factory reset erases local data. During setup, choose to copy from an iPhone and follow the cable transfer prompts.
 
-For the Windows download and device questions, see the [WaMover iPhone-to-Android product page](/iphone-to-android).
+If pairing fails, check whether the code came from device setup or WhatsApp’s chat transfer. A WhatsApp Web sign-in code won’t work. If the copy finished but messages are missing, compare dates and check media on the iPhone before retrying. Use the [WhatsApp transfer troubleshooter](/whatsapp-transfer-troubleshooter) to narrow down the failure, or see the [WaMover iPhone-to-Android product page](/iphone-to-android) for the Windows workflow.
 
-**Official documentation reviewed December 2, 2026.** The steps were not tested on phones for this update.
+**Official documentation reviewed December 15, 2026.** The steps were not tested on phones for this update.
 
 ## Frequently asked questions
 

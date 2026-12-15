@@ -9,6 +9,7 @@ const faqs = [
 
 export default {
   path: '/',
+  updated: '2026-12-15',
   priority: 1.0,
   title: 'WaMover for Windows | WhatsApp transfer',
   ogTitle: 'WaMover for Windows | WhatsApp transfer',
@@ -58,6 +59,7 @@ export default {
 <section class="wm-section canvas" aria-labelledby="compare-title">
   <div class="wm-container wm-stack wm-prose-width">
     <h2 class="wm-h2" id="compare-title">Official WhatsApp transfer options</h2>
+    <p>Stuck on a QR code or missing a backup? <a href="/whatsapp-transfer-troubleshooter">Use the WhatsApp transfer troubleshooter</a> before you retry.</p>
     <p><a href="/blog/transfer-whatsapp-android-to-iphone-after-setup">Android to iPhone</a>. Move to iOS runs during device setup. WhatsApp’s in-app transfer can run after device setup if you start it on Android before registering WhatsApp on the iPhone.</p>
     <p><a href="/blog/transfer-whatsapp-iphone-to-android-after-setup">iPhone to Android</a>. Check WhatsApp’s in-app transfer before activating WhatsApp on Android. Android Switch or Samsung Smart Switch can offer a later import on some devices. Use the same number and protect destination chats before importing.</p>
     <p>For WaMover device and installer questions, email <a href="mailto:${site.email}">${site.email}</a>.</p>
