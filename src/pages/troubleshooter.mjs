@@ -9,7 +9,7 @@ export default {
   title: 'WhatsApp Transfer Troubleshooter: Fix Migration Problems',
   description: 'Check a stuck WhatsApp transfer, missing backup or invalid QR code. Choose your phones and account status to find the next step and protect existing chats.',
   schema: [bc.schema],
-  head: '<link rel="stylesheet" href="/assets/css/troubleshooter.css?v=1"><script type="module" src="/assets/js/diagnosis-ui.js?v=1"></script>',
+  head: '<link rel="stylesheet" href="/assets/css/troubleshooter.css?v=1"><script type="module" src="/assets/js/diagnosis-ui.js?v=2"></script>',
   body: `
 <section class="wm-section hero-surface">
   <div class="wm-container wm-prose-width wm-stack">

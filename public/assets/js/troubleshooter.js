@@ -22,6 +22,7 @@ export function questions(a) {
   const options = {};
   for (const [key, [label]] of Object.entries(issues)) {
     if (['drive', 'ios'].includes(key) && a.direction !== 'ai') continue;
+    if (key === 'setup' && a.setup === 'no') continue;
     if (key === 'business' && a.app !== 'business') continue;
     options[key] = label;
   }
@@ -64,9 +65,10 @@ export function diagnose(a) {
   const business = a.app === 'business' || a.issue === 'business';
   const live = a.source === 'yes';
   const active = a.registered === 'yes';
+  const protectedFirst = a.keep === 'yes';
   const androidSource = d === 'ai' || d === 'aa';
-  const protect = a.keep === 'yes'
-    ? 'Stop before replacing anything. Preserve the new chats and media separately and verify what you can recover. If you need both histories inside WhatsApp, pause here.'
+  const protect = protectedFirst
+    ? 'Stop before replacing anything. Save the destination chats and media separately and verify what you can recover. You cannot merge two histories. If both must stay in WhatsApp, do not proceed.'
     : 'Keep your last good copy. Check for new messages before replacing any data.';
   const steps = [];
   const limits = ['You cannot merge two histories. Uninstalling can delete local chats.'];
@@ -92,6 +94,8 @@ export function diagnose(a) {
     if (d === 'ai' && a.android === 'no') {
       route = 'Keep the Google backup intact';
       steps.push('Pause until you have access to a compatible Android phone. There is no direct Google Drive restore on iPhone.');
+    } else if (protectedFirst) {
+      steps.push('After protection, check recovery eligibility on a compatible ' + (androidSource ? 'Android phone' : 'iPhone') + ' with the matching account. Keep the last good backup intact.');
     } else {
       steps.push('If a valid backup exists, protect any chats on the recovery phone, then verify the same number in WhatsApp on ' + (androidSource ? 'Android' : 'iPhone') + ' and accept the matching restore when offered. Check chats and media there.');
       if (cross(d)) steps.push('Only after recovery, use the restored phone as your source and run this check again.');
@@ -101,17 +105,21 @@ export function diagnose(a) {
     route = cross(d) ? 'Check the in-app transfer' : 'Use WhatsApp’s same-platform options';
     needs = 'Both phones, current WhatsApp versions, the same number, power, Wi-Fi and enough storage.';
     links.push([references[d], 'WhatsApp transfer instructions']);
-    if (a.setup === 'no' && cross(d)) {
+    if (protectedFirst) {
+      steps.push('After protection, check whether WhatsApp is already active on the destination. Review the official transfer requirements before choosing which history to keep.');
+      limits.push('The direct transfer starts before activation. It cannot add the old chats to an existing inbox.');
+    } else if (a.setup === 'no' && !cross(d)) {
+      steps.push('Finish device setup, then check WhatsApp registration. If the new phone is still unregistered, review WhatsApp Chat Transfer on the old phone first.');
+    } else if (a.setup === 'no') {
       steps.push(d === 'ai'
         ? 'While still in setup, check From Android for Move to iOS if you also need SMS or photos. Choose one route. For a WhatsApp-only handoff, finish device setup without registering WhatsApp.'
         : 'If you want a cable copy, choose to copy from iPhone during setup and leave WhatsApp closed until the copy finishes. For the in-app alternative, finish device setup without activating WhatsApp.');
-    }
-    if (a.issue === 'drive') steps.push('If the needed messages already open on Android, skip the cloud restore. Use that phone as your source.');
-    if (active) {
+    } else if (active) {
       route = 'Review the active account first';
       steps.push('Check the destination backup and any messages received since it was made. Stop if you cannot safely replace them.');
       limits.push(cross(d) ? 'The direct route starts before activation. WhatsApp describes removing the destination app before a fresh attempt. Review the risks with the official guide first.' : 'The initial transfer prompt may be unavailable after registration. Check official restore options before making changes.');
     } else {
+      if (a.issue === 'drive') steps.push('If the needed messages already open on Android, skip the cloud restore. Use that phone as your source.');
       steps.push(d === 'ai' ? 'For the in-app route on Android 10+ and iOS 15.5+, start Transfer to iPhone on Android before registration. Verify the same number on iPhone and scan the Android code inside WhatsApp on iPhone.'
         : d === 'ia' ? 'For the in-app route on Android 6+, start Transfer to Android on iPhone. When prepared, verify the number on Android and scan its code with the iPhone camera.'
         : 'Start WhatsApp Chat Transfer on the old phone before registration on the new one. Follow the pairing prompts, or check for a matching ' + (androidSource ? 'Google' : 'iCloud') + ' backup.');
@@ -132,8 +140,11 @@ export function diagnose(a) {
     if (business) steps.push(a.android === 'yes' ? 'Check Business restore eligibility on the spare Android first.' : 'Wait for access to a compatible Android before attempting recovery.');
   }
   if (cross(d)) links.push([cloud, 'Cloud backup limits']);
-  if (live && !business && cross(d)) links.push([guides[d], 'After-setup instructions'], [d === 'ai' ? '/android-to-iphone' : '/iphone-to-android', 'Windows transfer requirements']);
-  const status = directions[d] + (a.setup === 'yes' ? ' · Device setup complete' : ' · Device setup incomplete') + (active ? ' · WhatsApp registered' : ' · WhatsApp unregistered');
-  return { label, cause, check: live && !business ? check : '', route, protect, status, needs, steps, limits, links,
-    download: live && !business && cross(d) && a.keep === 'no' && !active && a.setup === 'yes' };
+  const download = live && !business && cross(d) && a.keep === 'no' && a.registered === 'no' && a.setup === 'yes';
+  if (live && !business && cross(d)) links.push([guides[d], 'After-setup instructions']);
+  if (download) links.push([d === 'ai' ? '/android-to-iphone' : '/iphone-to-android', 'Windows transfer requirements']);
+  const registration = active ? 'registered' : a.registered === 'no' ? 'unregistered' : 'registration not checked';
+  const status = directions[d] + (a.setup === 'yes' ? ' · Device setup complete' : ' · Device setup incomplete') + ' · WhatsApp ' + registration;
+  return { label, cause, check: live && !business && !protectedFirst ? check : '', route, protect, status, needs, steps, limits, links,
+    protectedFirst, download };
 }

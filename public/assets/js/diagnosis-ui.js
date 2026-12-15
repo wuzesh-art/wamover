@@ -1,4 +1,4 @@
-import { session, diagnose } from './troubleshooter.js?v=1';
+import { session, diagnose } from './troubleshooter.js?v=2';
 
 const panel = document.getElementById('diagnosis');
 const path = [];
@@ -8,13 +8,13 @@ const list = items => items.map(item => `<li>${item}</li>`).join('');
 function result(r) {
   return `
     <p class="wm-eyebrow">${r.label}</p>
-    <h2 class="wm-h2" tabindex="-1">${r.route}</h2>
+    <h2 class="wm-h2" tabindex="-1">${r.protectedFirst ? 'Protect your destination chats first' : r.route}</h2>
     <p class="wm-small">${r.status}</p>
     <aside class="wm-note">${r.protect}</aside>
     <div class="wm-prose">
       <h3>What may be happening</h3><p>${r.cause} ${r.check}</p>
       <h3>What you’ll need</h3><p>${r.needs}</p>
-      <h3>What to do next</h3><ol>${list(r.steps)}</ol>
+      <h3>${r.protectedFirst ? 'Only after you’ve protected your chats and media' : 'What to do next'}</h3><ol>${list(r.steps)}</ol>
       <h3>Limits to keep in mind</h3><ul>${list(r.limits)}</ul>
       <h3>Official help and related guides</h3>
       <ul>${list(r.links.map(([href, label]) => `<a href="${href}">${label}</a>`))}</ul>

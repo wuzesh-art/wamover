@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { diagnose, session, issues } from '../public/assets/js/troubleshooter.js';
+import { diagnose, session, issues, questions } from '../public/assets/js/troubleshooter.js';
 
 const defaults = { direction: 'ai', source: 'yes', setup: 'yes', registered: 'no', keep: 'no', app: 'personal', issue: 'stuck' };
 const plan = changes => diagnose({ ...defaults, ...changes });
@@ -55,6 +55,36 @@ test('back, changing source and restarting remove downstream answers', () => {
   assert.equal(session(path).total, 7);
   assert.equal(session([]).step[0], 'direction');
 });
+test('unanswered registration is unknown and never enables a download', () => {
+  const { registered, ...answers } = defaults;
+  for (const direction of ['ai', 'ia', 'aa', 'ii']) {
+    const r = diagnose({ ...answers, direction, setup: 'no' });
+    assert.match(r.status, /registration not checked/);
+    assert.doesNotMatch(r.status, /unregistered/);
+    assert.equal(r.download, false);
+  }
+  assert.equal(diagnose(answers).download, false);
+});
+test('filter contradictory symptoms while retaining earlier failures', () => {
+  const options = changes => questions({ ...defaults, ...changes }).find(([key]) => key === 'issue')[2];
+  assert.ok(options({}).setup);
+  assert.ok(!options({ setup: 'no' }).setup);
+  assert.ok(options({ source: 'no' }).invalid);
+  assert.ok(options({ app: 'business' }).business);
+  assert.ok(!options({}).business);
+  for (const direction of ['ia', 'aa', 'ii']) {
+    assert.ok(!options({ direction }).ios && !options({ direction }).drive);
+  }
+});
+test('protect the destination before any live or backup handoff', () => {
+  for (const source of ['yes', 'no', 'drive']) {
+    const r = plan({ keep: 'yes', source, android: 'yes' });
+    assert.ok(r.protectedFirst);
+    assert.match(r.protect, /cannot merge/);
+    assert.doesNotMatch(r.steps.join() + r.check, /scan|verify the (same )?number|accept the matching restore|uninstall/i);
+    assert.ok(!r.links.some(([, label]) => label.includes('Windows')));
+  }
+});
 test('every reachable path has guidance and gated download eligibility', t => {
   const seen = new Set();
   let count = 0;
@@ -65,6 +95,18 @@ test('every reachable path has guidance and gated download eligibility', t => {
       return;
     }
     const r = diagnose(a);
+    assert.equal(r.protectedFirst, a.keep === 'yes');
+    if (a.setup === 'no') {
+      assert.notEqual(a.issue, 'setup');
+      assert.equal(a.registered, undefined);
+      assert.match(r.status, /registration not checked/);
+    }
+    if (a.keep === 'yes') assert.doesNotMatch(r.steps.join() + r.check, /verify the same number|accept the matching restore|uninstall|clear data/i);
+    if (a.direction !== 'ai') assert.doesNotMatch(JSON.stringify(r), /Move to iOS/i);
+    if (a.source !== 'yes') assert.doesNotMatch(r.steps.join() + r.check, /scan|cable|QR/i);
+    if (a.source === 'drive') assert.ok(['yes', 'no'].includes(a.android));
+    assert.equal(r.download, a.app === 'personal' && ['ai', 'ia'].includes(a.direction) &&
+      a.source === 'yes' && a.keep === 'no' && a.setup === 'yes' && a.registered === 'no');
     seen.add(a.issue);
     count++;
     assert.ok(r.cause && r.needs && r.protect && r.steps.length && r.limits.length);
