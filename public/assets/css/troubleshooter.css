@@ -1,0 +1,11 @@
+#diagnosis { scroll-margin-top: 5rem; padding: clamp(16px, 4vw, 32px); }
+#diagnosis .wm-prose h3:first-child { margin-top: 0; }
+.wm-step-meter { display: flex; gap: 1rem; align-items: center; }
+.wm-step-meter progress { flex: 1; width: 0; height: 10px; accent-color: var(--blue); }
+.wm-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.wm-choices .wm-btn { justify-content: space-between; text-align: left; padding: 16px; }
+.wm-choices .wm-btn::after { content: '›'; font-size: 1.3rem; color: var(--blue); }
+.wm-choices .wm-btn:hover, .wm-choices .wm-btn:focus-visible { background: var(--blue-soft); border-color: var(--blue); }
+.wm-symptom { border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.wm-symptom summary { font-weight: 600; cursor: pointer; padding-block: 8px; }
+.wm-symptom summary::marker { color: var(--blue); }

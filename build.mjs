@@ -88,6 +88,7 @@ Key facts:
 - WaMover is not affiliated with WhatsApp LLC or Meta.
 
 ## Product pages
+- [WhatsApp transfer troubleshooter](${site.url}/whatsapp-transfer-troubleshooter): Check migration errors and recovery options before retrying.
 - [Home](${site.url}/): What WaMover does and how it compares with the official transfer methods.
 - [iPhone to Android](${site.url}/iphone-to-android): Moving WhatsApp from an iPhone to an Android phone.
 - [Android to iPhone](${site.url}/android-to-iphone): Moving WhatsApp from an Android phone to an iPhone.
