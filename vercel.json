@@ -12,6 +12,12 @@
       "permanent": false
     },
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "wamover.vercel.app" }],
+      "destination": "https://wamover.gurubox.ai/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "wamover.vercel.app" }],
       "destination": "https://wamover.gurubox.ai/:path*",
