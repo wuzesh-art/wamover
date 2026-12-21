@@ -2,7 +2,7 @@ import site from '../../site.config.mjs';
 import { breadcrumbs, icon } from '../layout.mjs';
 
 const simple = (path, crumb, title, description, inner, opts = {}) => ({
-  path, title, description, priority: opts.priority ?? 0.3, noindex: opts.noindex,
+  path, title, description, updated: opts.updated, priority: opts.priority ?? 0.3, noindex: opts.noindex,
   schema: [breadcrumbs([['/', 'Home'], [path, crumb]]).schema],
   body: `<section class="wm-section hero-surface"><div class="wm-container wm-prose-width wm-stack">
     ${breadcrumbs([['/', 'Home'], [path, crumb]]).html}
@@ -11,7 +11,8 @@ const simple = (path, crumb, title, description, inner, opts = {}) => ({
   <section class="wm-section"><div class="wm-container wm-prose-width wm-prose">${inner}</div></section>`,
 });
 
-const UPDATED = 'November 14, 2026';
+const legalUpdated = '2026-11-14';
+const UPDATED = new Date(legalUpdated).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 
 export default [
   simple('/about', 'About WaMover', 'About WaMover', 'Why we built WaMover, a Windows app for moving WhatsApp chats between iPhone and Android, and who is behind it.', `
@@ -24,7 +25,7 @@ export default [
     </ul>
     <h2>Who we are</h2>
     <p>WaMover is made by ${site.company}. We’re a small team that builds focused, practical software tools.</p>
-    <p>WaMover is an independent product and is not affiliated with WhatsApp LLC, Meta, Apple or Google.</p>`, { priority: 0.4, lead: 'New phone, same chats.' }),
+    <p>WaMover is an independent product and is not affiliated with WhatsApp LLC, Meta, Apple or Google.</p>`, { updated: '2026-12-02', priority: 0.4, lead: 'New phone, same chats.' }),
 
   simple('/contact', 'Contact support', 'Contact WaMover support', `Get help with WaMover. Email ${site.email} and a real person will reply.`, `
     <div class="wm-card wm-contact-card">
@@ -39,7 +40,7 @@ export default [
       <li>Your Windows version and the WaMover version (shown in the app).</li>
       <li>A screenshot of any error message.</li>
     </ul>
-    <p>Many common problems are already covered in the <a href="/guide#troubleshooting">troubleshooting guide</a> and the <a href="/faq">FAQ</a>.</p>`, { priority: 0.4 }),
+    <p>Many common problems are already covered in the <a href="/guide#troubleshooting">troubleshooting guide</a> and the <a href="/faq">FAQ</a>.</p>`, { updated: '2026-12-02', priority: 0.4 }),
 
   simple('/privacy', 'Privacy policy', 'Privacy policy', 'How WaMover and wamover.gurubox.ai handle your data.', `
     <p class="wm-small">Last updated: ${UPDATED}</p>
@@ -56,7 +57,7 @@ export default [
     <h2>Children</h2>
     <p>WaMover is not directed at children under 13 (or under 16 in the EEA).</p>
     <h2>Changes</h2>
-    <p>If we change this policy, we’ll update the date at the top of this page.</p>`),
+    <p>If we change this policy, we’ll update the date at the top of this page.</p>`, { updated: legalUpdated }),
 
   simple('/terms', 'Terms of use', 'Terms of use', 'Terms for using WaMover and wamover.gurubox.ai.', `
     <p class="wm-small">Last updated: ${UPDATED}</p>
@@ -70,7 +71,7 @@ export default [
     <h2>Trademarks</h2>
     <p>WhatsApp is a trademark of WhatsApp LLC. iPhone is a trademark of Apple Inc. Android is a trademark of Google LLC. WaMover is not affiliated with, endorsed by, or sponsored by these companies.</p>
     <h2>Contact</h2>
-    <p><a href="mailto:${site.email}">${site.email}</a></p>`),
+    <p><a href="mailto:${site.email}">${site.email}</a></p>`, { updated: legalUpdated }),
 
   {
     path: '/404', file: '404.html', noindex: true, title: 'Page not found', description: 'This page could not be found.',

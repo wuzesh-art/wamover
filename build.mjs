@@ -43,7 +43,7 @@ async function build() {
     const list = [].concat(mod.default);
     for (const pg of list) {
       write(pg.file || fileFor(pg.path), layout(pg));
-      if (!pg.noindex) pages.push({ path: pg.path, lastmod: pg.updated || site.app.released, priority: pg.priority ?? 0.7 });
+      if (!pg.noindex) pages.push({ path: pg.path, lastmod: pg.updated, priority: pg.priority ?? 0.7 });
     }
   }
 
@@ -62,11 +62,14 @@ async function build() {
     pages.push({ path: post.path, lastmod: post.updated || post.date, priority: 0.6 });
   }
   write('blog.html', layout(blogIndexPage(posts)));
-  pages.push({ path: '/blog', lastmod: posts[0]?.date || site.app.released, priority: 0.6 });
+  pages.push({ path: '/blog', lastmod: posts[0]?.date, priority: 0.6 });
 
   // 3. sitemap.xml / robots.txt / llms.txt
-  const sm = pages.sort((a, b) => a.path.localeCompare(b.path)).map((p) =>
-    `  <url><loc>${site.url}${p.path === '/' ? '/' : p.path}</loc><lastmod>${p.lastmod}</lastmod><priority>${p.priority}</priority></url>`).join('\n');
+  // Omit unknown dates instead of substituting the Windows release date.
+  const sm = pages.sort((a, b) => a.path.localeCompare(b.path)).map((p) => {
+    const lastmod = p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : '';
+    return `  <url><loc>${site.url}${p.path}</loc>${lastmod}<priority>${p.priority}</priority></url>`;
+  }).join('\n');
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sm}\n</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\n\n# AI search & answer engines are welcome to read and cite our guides\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Bingbot\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
   write('llms.txt', llmsTxt(posts));

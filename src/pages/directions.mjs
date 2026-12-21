@@ -16,7 +16,7 @@ function page(d) {
   };
   const questions = [...d.questions, faq];
   return {
-    path: d.path, updated: '2026-12-15', priority: 0.9, title: d.title, description: d.description,
+    path: d.path, updated: d.updated, priority: 0.9, title: d.title, description: d.description,
     schema: [bc.schema, faqSchema(questions), appSchema()],
     body: `
 <section class="wm-section hero-surface" aria-labelledby="h">
@@ -72,6 +72,7 @@ function page(d) {
 export default [
   page({
     path: '/iphone-to-android', crumb: 'iPhone to Android',
+    updated: '2026-12-21',
     title: 'WaMover for WhatsApp transfers from iPhone to Android',
     description: 'Explore WaMover for Windows when moving WhatsApp from iPhone to Android. Check device and chat-history questions before trying it.',
     from: 'iPhone', to: 'Android',
@@ -93,6 +94,7 @@ export default [
   }),
   page({
     path: '/android-to-iphone', crumb: 'Android to iPhone',
+    updated: '2026-12-21',
     title: 'WaMover for WhatsApp transfers from Android to iPhone',
     description: 'Explore WaMover for Windows when moving WhatsApp from Android to iPhone. Check device and chat-history questions before trying it.',
     from: 'Android', to: 'iPhone',
