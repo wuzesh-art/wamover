@@ -1,5 +1,6 @@
 // Shared page shell: <head> (SEO + social + structured data), header, footer, and reusable blocks.
 import site from '../site.config.mjs';
+import { supportPath } from './supported-data.mjs';
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ASSET_V = site.app.version; // cache-busting query for CSS/JS
@@ -30,12 +31,13 @@ export const icon = (name, cls = 'wm-icon') => {
 };
 
 // Primary download button. JS turns it into a "send to your computer" sheet on phones.
-export function downloadButtons({ secondary = true, size = '' } = {}) {
+export function downloadButtons({ secondary = true, size = '', showTransfers = false } = {}) {
   const mac = site.app.mac.available
     ? `<a class="wm-btn secondary ${size}" href="${site.app.mac.href}" data-dl="mac"><img class="wm-btn-icon" src="/assets/img/macos-app-icon-128.png" alt="" width="20" height="20">Download for Mac</a>`
     : `<a class="wm-btn secondary ${size}" href="mailto:${site.email}?subject=${encodeURIComponent('Tell me when WaMover for Mac is ready')}&body=${encodeURIComponent('Hi, please email me when the Mac version of WaMover is available.')}" data-mac-waitlist><img class="wm-btn-icon" src="/assets/img/macos-app-icon-128.png" alt="" width="20" height="20">Mac: get notified</a>`;
   return `<div class="wm-actions">
     <a class="wm-btn ${size}" href="/thank-you" data-dl="windows"><img class="wm-btn-icon" src="/assets/img/windows-app-icon-256.png" alt="" width="20" height="20">Download for Windows</a>
+    ${showTransfers ? `<a class="wm-btn secondary" href="${supportPath}">See What Transfers ${icon('chevron', 'wm-icon wm-btn-icon')}</a>` : ''}
     ${secondary ? mac : ''}
   </div>`;
 }
@@ -91,6 +93,7 @@ function footer() {
         <p><a href="mailto:${site.email}">${site.email}</a></p>
       </div>
       <div><p class="wm-footer-h">Product</p><ul>
+        <li><a href="${supportPath}">What transfers</a></li>
         <li><a href="/download">Download</a></li><li><a href="/iphone-to-android">iPhone to Android</a></li>
         <li><a href="/android-to-iphone">Android to iPhone</a></li><li><a href="/guide">User guide</a></li></ul></div>
       <div><p class="wm-footer-h">Help</p><ul>
