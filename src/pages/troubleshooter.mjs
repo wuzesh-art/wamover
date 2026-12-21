@@ -6,7 +6,7 @@ const path = '/whatsapp-transfer-troubleshooter';
 const bc = breadcrumbs([['/', 'Home'], [path, 'Troubleshooter']]);
 
 export default {
-  path, updated: '2026-12-15', priority: 0.9,
+  path, updated: '2026-12-21', priority: 0.9,
   title: 'WhatsApp Transfer Troubleshooter: Fix Migration Problems',
   description: 'Check a stuck WhatsApp transfer, missing backup or invalid QR code. Choose your phones and account status to find the next step and protect existing chats.',
   schema: [bc.schema],

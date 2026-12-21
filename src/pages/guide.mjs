@@ -10,7 +10,7 @@ const trouble = [
 ];
 
 export default {
-  path: '/guide', priority: 0.8,
+  path: '/guide', updated: '2026-12-05', priority: 0.8,
   title: 'WaMover user guide: move WhatsApp between iPhone and Android',
   description: 'Prepare both phones for WaMover on Windows, authorize USB connections, protect destination chats and check the restored history.',
   schema: [breadcrumbs([['/', 'Home'], ['/guide', 'User guide']]).schema, faqSchema(trouble)],

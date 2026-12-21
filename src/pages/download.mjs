@@ -10,7 +10,7 @@ const installFaqs = [
 
 export default [
   {
-    path: '/download', priority: 0.9,
+    path: '/download', updated: '2026-12-02', priority: 0.9,
     title: 'Download WaMover for Windows',
     description: `Download WaMover ${site.app.version} for ${w.requirements}. See the GitHub release, installer size, SHA-256 and SmartScreen guidance.`,
     schema: [appSchema(), breadcrumbs([['/', 'Home'], ['/download', 'Download']]).schema, faqSchema(installFaqs)],

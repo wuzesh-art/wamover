@@ -38,7 +38,7 @@ const groups = [
 const all = groups.flatMap((g) => g[1]);
 
 export default {
-  path: '/faq', priority: 0.8,
+  path: '/faq', updated: '2026-12-21', priority: 0.8,
   title: 'WaMover FAQ: moving WhatsApp between iPhone and Android',
   description: 'Check official WhatsApp transfer options, destination chat protection, cloud backup limits and what to do after a WaMover transfer.',
   schema: [breadcrumbs([['/', 'Home'], ['/faq', 'FAQ']]).schema, faqSchema(all)],
