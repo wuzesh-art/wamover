@@ -10,6 +10,7 @@ import site from './site.config.mjs';
 import { layout, esc } from './src/layout.mjs';
 import { renderMarkdown, parseFrontMatter } from './src/markdown.mjs';
 import { articlePage, blogIndexPage } from './src/blog.mjs';
+import { supportPath } from './src/supported-data.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.join(ROOT, 'dist');
@@ -88,6 +89,7 @@ Key facts:
 - WaMover is not affiliated with WhatsApp LLC or Meta.
 
 ## Product pages
+- [What WhatsApp data transfers?](${site.url}${supportPath}): Check supported items, limitations and comparisons for each direction.
 - [WhatsApp transfer troubleshooter](${site.url}/whatsapp-transfer-troubleshooter): Check migration errors and recovery options before retrying.
 - [Home](${site.url}/): What WaMover does and how it compares with the official transfer methods.
 - [iPhone to Android](${site.url}/iphone-to-android): Moving WhatsApp from an iPhone to an Android phone.

@@ -1,5 +1,6 @@
 import { breadcrumbs, esc } from '../layout.mjs';
 import { issues } from '../../public/assets/js/troubleshooter.js';
+import { supportPath } from '../supported-data.mjs';
 
 const path = '/whatsapp-transfer-troubleshooter';
 const bc = breadcrumbs([['/', 'Home'], [path, 'Troubleshooter']]);
@@ -34,6 +35,7 @@ export default {
     </div>
     <h2 class="wm-h2">Check your symptom</h2>
     ${Object.values(issues).map(([name, cause, check]) => `<details class="wm-symptom"><summary>${esc(name)}</summary><p>${esc(cause)} ${esc(check)}</p></details>`).join('')}
+    <p>Missing an item after a move? <a href="${supportPath}">Check what WaMover supports in your direction</a> before retrying.</p>
     <p>Already using WaMover? Check <a href="/guide#troubleshooting">USB and restore problems on Windows</a>.</p>
   </div>
 </section>`,

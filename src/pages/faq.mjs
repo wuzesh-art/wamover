@@ -1,5 +1,9 @@
 import site from '../../site.config.mjs';
 import { breadcrumbs, faqHtml, faqSchema, ctaBox } from '../layout.mjs';
+import { sharedRows, supportPath, testedVersion } from '../supported-data.mjs';
+
+const excluded = sharedRows('N').filter(row => ['channels', 'failed', 'forwarded'].includes(row.id));
+const examples = new Intl.ListFormat('en-US').format(excluded.map(row => row.name.toLowerCase()));
 
 export const androidBackupCredentials = {
   q: 'Which backup key or password does WaMover ask for?',
@@ -18,6 +22,14 @@ const groups = [
     androidBackupCredentials,
     { q: 'Can I use only a Google Drive or iCloud WhatsApp backup?', a: 'Direct cloud import is unavailable in the WaMover v0.1.0 USB workflow. If you only have a cloud backup, first restore it in WhatsApp on a compatible phone using the original number and backup account. Use Android for a Google Account backup and iPhone for an iCloud backup. Once you’ve checked the restored chats, connect that phone as the source. See the <a href="/blog/whatsapp-google-drive-icloud-backup-switch">cloud backup guide</a>.' },
     { q: 'Is WaMover affiliated with WhatsApp?', a: 'WaMover is an independent product by GuruBox.' },
+  ]],
+  [`What transfers with ${testedVersion}?`, [
+    { q: 'Do starred messages and pins transfer together?', a: 'Stars carry over in both directions. Pinned messages, pinned chats and mute settings don’t. Note what you pinned or muted so you can set it up again.' },
+    { q: 'Will I see calls in my chats and in the Calls tab?', a: 'Yes. Call entries appear in conversations and in the separate Calls tab in both directions. These entries contain call history only. They don’t include recordings.' },
+    { q: 'Will my voice messages still show waveforms?', a: 'Yes. Voice messages keep their waveforms in both directions, so you can see the audio pattern as you listen.' },
+    { q: 'Will archived chats stay archived?', a: 'Yes, in both directions. The Android to iPhone check also covers hidden chats and unread counts.' },
+    { q: 'Which items won’t transfer?', a: `WaMover skips ${examples} in both directions. <a href="${supportPath}">Check the full list for your phones</a> before switching.` },
+    { q: 'Can I merge my old chats with chats on my new phone?', a: 'No. WaMover replaces the history on the receiving phone. If you need both histories, stop and save important chats separately. Verify your backups before you continue.' },
   ]],
   ['After the transfer', [
     { q: 'What should I check when WaMover finishes?', a: 'Finish the <a href="/android-to-iphone#wamover">iPhone</a> or <a href="/iphone-to-android#wamover">Android</a> steps in WhatsApp on the destination. Verify the source phone number and complete any restore prompt for the prepared data. Open recent and older chats and sample important photos, videos and voice messages. Keep the source phone intact until you’ve checked the history you need.' },

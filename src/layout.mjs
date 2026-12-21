@@ -1,5 +1,6 @@
 // Shared page shell: <head> (SEO + social + structured data), header, footer, and reusable blocks.
 import site from '../site.config.mjs';
+import { supportPath } from './supported-data.mjs';
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const ASSET_V = site.app.version; // cache-busting query for CSS/JS
@@ -91,6 +92,7 @@ function footer() {
         <p><a href="mailto:${site.email}">${site.email}</a></p>
       </div>
       <div><p class="wm-footer-h">Product</p><ul>
+        <li><a href="${supportPath}">What transfers</a></li>
         <li><a href="/download">Download</a></li><li><a href="/iphone-to-android">iPhone to Android</a></li>
         <li><a href="/android-to-iphone">Android to iPhone</a></li><li><a href="/guide">User guide</a></li></ul></div>
       <div><p class="wm-footer-h">Help</p><ul>

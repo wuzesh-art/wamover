@@ -1,5 +1,16 @@
 import site from '../../site.config.mjs';
 import { icon, downloadButtons, faqHtml, faqSchema, appSchema } from '../layout.mjs';
+import { highlights, sharedRows, supportPath, testedVersion } from '../supported-data.mjs';
+
+const benefits = {
+  starred: 'Find the messages you marked for later.',
+  archived: 'Keep archived conversations out of your main chat list.',
+  reactions: 'See how people reacted to messages.',
+  voice: 'Follow the waveform as you listen.',
+  'calls-in-chat': 'See where calls happened in a conversation. Recordings are excluded.',
+  'albums-hd': 'See grouped photos and HD badges. A badge doesn’t guarantee original quality.',
+};
+const features = highlights(sharedRows('Y'), Object.keys(benefits));
 
 const faqs = [
   { q: 'Do I have to factory reset my new phone?', a: 'It depends on the method and the phones. Move to iOS runs during iPhone setup. WhatsApp also documents a separate in-app transfer to an iPhone. Android Switch or Samsung Smart Switch can offer a later import on some Android phones.' },
@@ -24,6 +35,7 @@ export default {
       <p class="wm-lead">Get the WaMover Windows installer and check the transfer options for your phones.</p>
       <p>Choose a transfer direction in the Windows app and check each phone’s connection before starting. See the <a href="/guide#steps">connection guide</a>.</p>
       ${downloadButtons()}
+      <p><a class="wm-link-more" href="${supportPath}">See what transfers ${icon('chevron')}</a></p>
       <ul class="wm-checks wm-small">
         <li>${icon('check')}${site.app.windows.requirements}</li>
         <li>${icon('check')}iPhone → Android and Android → iPhone</li>
@@ -32,6 +44,17 @@ export default {
     <div class="wm-logo-stage">
       <img src="/assets/img/wamover-mark-332x372.png" alt="WaMover mascot: a knitted blue crab holding a chat bubble and a phone" width="332" height="372" fetchpriority="high">
     </div>
+  </div>
+</section>
+
+<section class="wm-section canvas" aria-labelledby="details-title">
+  <div class="wm-container wm-stack">
+    <h2 class="wm-h2" id="details-title">Details you’ll recognize on your new phone</h2>
+    <p>Our team checked these features on real phones in both directions with ${testedVersion}.</p>
+    <div class="wm-grid wm-grid-2">
+      ${features.map(({ id, name }) => `<div><h3 class="wm-h3">${name}</h3><p class="wm-muted">${benefits[id]}</p></div>`).join('')}
+    </div>
+    <p><a href="${supportPath}#comparison">See the test scope and limits</a></p>
   </div>
 </section>
 
