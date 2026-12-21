@@ -31,12 +31,13 @@ export const icon = (name, cls = 'wm-icon') => {
 };
 
 // Primary download button. JS turns it into a "send to your computer" sheet on phones.
-export function downloadButtons({ secondary = true, size = '' } = {}) {
+export function downloadButtons({ secondary = true, size = '', showTransfers = false } = {}) {
   const mac = site.app.mac.available
     ? `<a class="wm-btn secondary ${size}" href="${site.app.mac.href}" data-dl="mac"><img class="wm-btn-icon" src="/assets/img/macos-app-icon-128.png" alt="" width="20" height="20">Download for Mac</a>`
     : `<a class="wm-btn secondary ${size}" href="mailto:${site.email}?subject=${encodeURIComponent('Tell me when WaMover for Mac is ready')}&body=${encodeURIComponent('Hi, please email me when the Mac version of WaMover is available.')}" data-mac-waitlist><img class="wm-btn-icon" src="/assets/img/macos-app-icon-128.png" alt="" width="20" height="20">Mac: get notified</a>`;
   return `<div class="wm-actions">
     <a class="wm-btn ${size}" href="/thank-you" data-dl="windows"><img class="wm-btn-icon" src="/assets/img/windows-app-icon-256.png" alt="" width="20" height="20">Download for Windows</a>
+    ${showTransfers ? `<a class="wm-btn secondary" href="${supportPath}">See What Transfers ${icon('chevron', 'wm-icon wm-btn-icon')}</a>` : ''}
     ${secondary ? mac : ''}
   </div>`;
 }

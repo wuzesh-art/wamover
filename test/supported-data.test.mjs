@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { directions, statuses, totals, testedVersion, supportPath } from '../src/supported-data.mjs';
-import { selection } from '../public/assets/js/supported-data.js';
+import { directionForHash, matches, selection } from '../public/assets/js/supported-data.js';
 import { layout, esc } from '../src/layout.mjs';
 import page from '../src/pages/supported-data.mjs';
 import guides from '../src/pages/directions.mjs';
@@ -30,6 +30,7 @@ test('each direction has unique IDs, valid product codes and explanations for pa
 
 test('all three product totals count combined checks once per direction', () => {
   assert.deepEqual([iphone.length, android.length], [42, 43]);
+  assert.deepEqual([iphone, android].map(rows => rows.filter(row => row.code === 'YNN').length), [15, 16]);
   assert.deepEqual([0, 1, 2].map(i => totals(iphone, i)), [[32, 1, 9], [11, 4, 27], [16, 3, 23]]);
   assert.deepEqual([0, 1, 2].map(i => totals(android, i)), [[32, 0, 11], [13, 3, 27], [12, 5, 26]]);
 });
@@ -68,11 +69,59 @@ test('both tables are complete without JavaScript and keep notes in their produc
       const cells = [...tr.matchAll(/<td data-status="(.)">(.*?)<\/td>/gs)];
       assert.equal(cells.map(c => c[1]).join(''), row.code);
       cells.forEach(([, code, content], i) => {
-        assert.equal(content, `<strong>${statuses[code]}</strong>` +
-          (row.notes[i] ? `<span>${esc(row.notes[i])}</span>` : ''));
+        const icon = content.match(/^<svg aria-hidden="true" focusable="false"[^>]*><path d="[^"]+"\/><\/svg>/);
+        assert.ok(icon, key);
+        assert.equal(content.slice(icon[0].length), `<strong class="support-rating">${statuses[code]}</strong>` +
+          (row.notes[i] ? `<span class="support-note">${esc(row.notes[i])}</span>` : ''));
       });
     });
   }
+});
+
+test('only table fragments change direction, including history navigation', () => {
+  const ids = directions.map(d => d.id);
+  for (const id of ids) {
+    for (const current of ids) assert.equal(directionForHash('#' + id, current, ids), id);
+    for (const hash of ['', '#main', '#comparison', '#support-results', '#support-search', '#unknown']) {
+      assert.equal(directionForHash(hash, id, ids), id);
+    }
+  }
+});
+
+const search = (rows, query) => rows.filter(row =>
+  matches({ ...row, note: row.notes[0] || '' }, query)).map(row => row.id);
+
+test('common search terms cover both directions and normalize case, spaces and hyphens', () => {
+  for (const rows of [iphone, android]) {
+    for (const [id, terms] of Object.entries({
+      voice: ['  Voice-NOTES ', 'audio messages', 'voice recordings'],
+      starred: ['starred', 'favorites', 'favourites', 'favorite messages', 'favourite messages'],
+      archived: ['archived conversations', 'archived messages'],
+      reactions: ['emoji replies', 'message reactions'],
+      'stickers-animated': ['animated stickers', 'gif stickers'],
+      'calls-in-chat': ['chat calls', 'call records'],
+      'pin-mute': ['pinned conversations', 'pinned chats'],
+      receipts: ['read receipts'], disappearing: ['disappearing chats'],
+      'video-notes': ['video messages', 'video circles'],
+      'albums-hd': ['high‑quality photos', 'HD   photos'],
+      quoted: ['message replies', 'quoted messages'],
+    })) {
+      for (const term of terms) assert.ok(search(rows, term).includes(id), term);
+    }
+    for (const term of ['call logs', 'call records']) assert.deepEqual(search(rows, term), ['calls', 'calls-in-chat']);
+    for (const term of ['contact cards', 'shared contacts']) assert.deepEqual(search(rows, term), ['vcard', 'vcard-multi']);
+  }
+});
+
+test('search preserves original notes and IDs without creating missing rows', () => {
+  assert.deepEqual(search(iphone, 'blue ticks'), ['ticks', 'receipts']);
+  assert.deepEqual(search(android, 'blue ticks'), ['receipts']);
+  assert.deepEqual(search(iphone, 'media-gallery'), []);
+  assert.deepEqual(search(android, 'media-gallery'), ['media-gallery']);
+  assert.deepEqual(search(iphone, 'waveform'), ['voice']);
+  assert.deepEqual(search(android, 'calls-in-chat'), ['calls-in-chat']);
+  assert.deepEqual(search(iphone, '<strong>'), []);
+  assert.equal(search(android, ' ').length, 43);
 });
 
 test('sensitive items retain their limits in the checker source', () => {

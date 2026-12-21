@@ -1,3 +1,37 @@
+// Search only the rows actually present for the current direction.
+const aliases = {
+  voice: ['voice notes', 'audio messages', 'voice recordings'],
+  starred: ['favorites', 'favourites', 'favorite messages', 'favourite messages'],
+  calls: ['call logs', 'call records'],
+  'calls-in-chat': ['call logs', 'call records', 'chat calls'],
+  archived: ['archived conversations', 'archived messages'],
+  reactions: ['emoji replies', 'message reactions'],
+  'stickers-animated': ['animated stickers', 'gif stickers'],
+  gif: ['gif stickers'],
+  vcard: ['contact cards', 'shared contacts'],
+  'vcard-multi': ['contact cards', 'shared contacts'],
+  'pin-mute': ['pinned conversations', 'pinned chats'],
+  ticks: ['blue ticks'],
+  receipts: ['blue ticks', 'read receipts'],
+  disappearing: ['disappearing chats'],
+  'video-notes': ['video messages', 'video circles'],
+  'albums-hd': ['high quality photos', 'HD photos'],
+  quoted: ['message replies', 'quoted messages'],
+};
+
+const normalize = text => text.toLowerCase().replace(/[\s\u2010-\u2015-]+/g, ' ').trim();
+
+export function matches(item, query) {
+  const term = normalize(query);
+  return [item.name, item.note, item.id, ...(aliases[item.id] || [])]
+    .some(value => normalize(value).includes(term));
+}
+
+export function directionForHash(hash, current, directions) {
+  const target = hash.slice(1);
+  return directions.includes(target) ? target : current;
+}
+
 // Read the static table once per switch. A checkbox represents exactly one row.
 export function selection(items) {
   const groups = { N: [], P: [], Y: [] };
@@ -14,6 +48,9 @@ function start(root) {
   const category = get('category');
   const list = get('items');
   const results = get('list');
+  const radios = Array.from(root.querySelectorAll('[name="direction"]'));
+  const directions = radios.map(radio => radio.value);
+  let current;
   let items = [];
 
   function element(tag, text) {
@@ -27,12 +64,16 @@ function start(root) {
     if (count) get('change').textContent = '';
     get('count').textContent = count;
     get('summary').textContent = count
-      ? `Supported ${groups.Y.length} · Partial ${groups.P.length} · Not supported ${groups.N.length}`
+      ? `${count} ${count === 1 ? 'item' : 'items'} selected`
       : 'Select one or more items to see what transfers and what to save separately.';
+    root.querySelector('.support-counts').hidden = !count;
+    for (const [code, group] of Object.entries(groups)) {
+      root.querySelector('#total-' + code).textContent = group.length;
+    }
     get('download').hidden = !download;
     results.replaceChildren();
     if (groups.N.length || groups.P.length) {
-      results.append(element('p', 'Save a separate copy of anything you need that won’t transfer. Make a note of settings you’ll need to recreate.'));
+      results.append(element('p', 'Save important files separately and note any settings you’ll need to recreate. Keep the old phone until you’ve checked the new one.'));
     }
     for (const group of Object.values(groups)) {
       if (!group.length) continue;
@@ -50,10 +91,9 @@ function start(root) {
   }
 
   function filter() {
-    const query = search.value.trim().toLowerCase();
     let visible = 0;
     for (const item of items) {
-      item.label.hidden = (category.value && item.category !== category.value) || !item.keywords.includes(query);
+      item.label.hidden = (category.value && item.category !== category.value) || !matches(item, search.value);
       if (!item.label.hidden) visible++;
     }
     get('match').textContent = visible
@@ -63,8 +103,12 @@ function start(root) {
     list.scrollTop = 0;
   }
 
-  function loadDirection(changed) {
-    const radio = root.querySelector('input[name="direction"]:checked');
+  function loadDirection(direction) {
+    if (current === direction) return;
+    const changed = Boolean(current);
+    current = direction;
+    const radio = radios.find(option => option.value === direction);
+    radio.checked = true;
     const name = radio.parentElement.textContent;
     const table = document.querySelector(`table[data-direction="${radio.value}"]`);
     get('direction').textContent = name;
@@ -77,7 +121,7 @@ function start(root) {
     items = Array.from(table.tBodies[0].rows, row => {
       const name = row.cells[0].textContent;
       const cell = row.cells[1];
-      const note = cell.querySelector('span')?.textContent || '';
+      const note = cell.querySelector('.support-note')?.textContent || '';
       const label = element('label', name);
       const box = document.createElement('input');
       box.type = 'checkbox';
@@ -86,8 +130,8 @@ function start(root) {
       label.prepend(box);
       return {
         label, name, note, category: row.dataset.category, status: cell.dataset.status,
-        rating: cell.firstElementChild.textContent,
-        keywords: `${name} ${note} ${box.value}`.toLowerCase(),
+        rating: cell.querySelector('.support-rating').textContent,
+        id: box.value,
         get checked() { return box.checked; },
         set checked(value) { box.checked = value; },
       };
@@ -98,7 +142,17 @@ function start(root) {
     render();
   }
 
-  root.querySelectorAll('[name="direction"]').forEach(radio => radio.addEventListener('change', () => loadDirection(true)));
+  function syncHash() {
+    loadDirection(directionForHash(location.hash, current || directions[0], directions));
+  }
+  window.addEventListener('hashchange', syncHash);
+  radios.forEach(radio => radio.addEventListener('change', () => {
+    // Drop a stale table fragment without navigating away from the picker.
+    if (directions.includes(location.hash.slice(1))) {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
+    loadDirection(radio.value);
+  }));
   search.addEventListener('input', filter);
   category.addEventListener('change', filter);
   list.addEventListener('change', render);
@@ -113,7 +167,7 @@ function start(root) {
     filter();
     render();
   });
-  loadDirection(false);
+  syncHash();
   root.hidden = false;
 }
 

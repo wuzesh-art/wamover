@@ -7,6 +7,12 @@ const description = 'Check which WhatsApp messages, media and chat settings WaMo
 const bc = breadcrumbs([['/', 'Home'], [path, 'Supported data']]);
 const protect = 'Back up important chats on both phones and check what you can recover. WaMover can replace chats on the new phone and can’t merge two histories.';
 const links = directions.map(d => `<a href="#${d.id}">${d.name}</a>`).join(' · ');
+const marks = { Y: 'm4 10 4 4 8-8', P: 'M4 10h12', N: 'm5 5 10 10M15 5 5 15' };
+
+function statusCell(code, note) {
+  const mark = `<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 20 20"><path d="${marks[code]}"/></svg>`;
+  return `<td data-status="${code}">${mark}<strong class="support-rating">${statuses[code]}</strong>${note ? `<span class="support-note">${esc(note)}</span>` : ''}</td>`;
+}
 
 function comparison({ id, name, rows }) {
   const counts = products.map((product, i) => `<div><strong>${product}</strong> ${totals(rows, i).join(' / ')}</div>`);
@@ -17,6 +23,7 @@ function comparison({ id, name, rows }) {
       <div class="support-totals">${counts.join('')}</div>
     </div>
     <p class="wm-small">${protect} <a href="/${id}">Read the ${name} guide</a>.</p>
+    <p class="support-swipe wm-small">Swipe left to compare all three products.</p>
     <div class="wm-table-wrap" role="region" aria-labelledby="${id}" tabindex="0">
       <table data-direction="${id}">
         <caption class="wm-sr">WhatsApp transfer support from ${name}</caption>
@@ -24,7 +31,7 @@ function comparison({ id, name, rows }) {
         <tbody>
           ${rows.map(row => `<tr data-item="${row.id}" data-category="${esc(row.category)}">
             <th scope="row">${esc(row.name)}</th>
-            ${[...row.code].map((code, i) => `<td data-status="${code}"><strong>${statuses[code]}</strong>${row.notes[i] ? `<span>${esc(row.notes[i])}</span>` : ''}</td>`).join('')}
+            ${[...row.code].map((code, i) => statusCell(code, row.notes[i])).join('')}
           </tr>`).join('\n          ')}
         </tbody>
       </table>
@@ -39,7 +46,7 @@ export default {
     '@context': 'https://schema.org', '@type': 'WebPage', name: title, description,
     url: site.url + path, inLanguage: 'en-US',
   }],
-  head: '<link rel="stylesheet" href="/assets/css/supported-data.css?v=1"><script type="module" src="/assets/js/supported-data.js?v=1"></script>',
+  head: '<link rel="stylesheet" href="/assets/css/supported-data.css?v=2"><script type="module" src="/assets/js/supported-data.js?v=2"></script>',
   body: `
 <section class="wm-section hero-surface support-intro">
   <div class="wm-container wm-stack">
@@ -69,16 +76,23 @@ export default {
         <p class="wm-small" role="status" id="support-match"></p>
       </div>
       <section class="wm-card wm-stack" id="support-results" tabindex="-1" aria-labelledby="support-title">
-        <div>
+        <div class="support-result-header">
           <h2 class="wm-h2" id="support-title">Your WaMover results</h2>
-          <p class="wm-small"><span id="support-direction"></span> · <a href="#support-search">Edit selection</a></p>
+          <div class="support-tools">
+            <span id="support-direction"></span>
+            <a href="#support-search">Edit selection</a>
+          </div>
         </div>
-        <p id="support-summary" role="status" aria-atomic="true"></p>
+        <div role="status" aria-atomic="true">
+          <p id="support-summary"></p>
+          <div class="support-counts" hidden>${Object.entries(statuses).map(([code, status]) =>
+            `<div data-status="${code}"><strong id="total-${code}"></strong>${status}</div>`).join('')}</div>
+        </div>
         <p class="wm-note">${protect}</p>
         <div id="support-list"></div>
         <div class="wm-stack" id="support-next">
           <a id="support-guide"></a>
-          <a id="support-download" href="/download" hidden>Review the Windows download</a>
+          <a id="support-download" class="wm-btn" href="/download" hidden>View Windows download</a>
         </div>
         <p class="wm-small">This checker uses the tables below. It doesn’t read your phone, chats or backups. Your choices stay on this page.</p>
       </section>
