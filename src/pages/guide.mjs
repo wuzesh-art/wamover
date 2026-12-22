@@ -1,3 +1,4 @@
+import { desktopPreview, previewHead } from '../desktop-preview.mjs';
 import site from '../../site.config.mjs';
 import { breadcrumbs, ctaBox, faqSchema } from '../layout.mjs';
 
@@ -10,9 +11,10 @@ const trouble = [
 ];
 
 export default {
-  path: '/guide', updated: '2026-12-05', priority: 0.8,
+  path: '/guide', updated: '2026-12-22', priority: 0.8,
   title: 'WaMover user guide: move WhatsApp between iPhone and Android',
   description: 'Prepare both phones for WaMover on Windows, authorize USB connections, protect destination chats and check the restored history.',
+  head: previewHead,
   schema: [breadcrumbs([['/', 'Home'], ['/guide', 'User guide']]).schema, faqSchema(trouble)],
   body: `
 <section class="wm-section hero-surface">
@@ -39,6 +41,8 @@ export default {
       <li>On iPhone, tap <em>Trust</em> when asked to trust the computer and enter your iPhone passcode.</li>
       <li>Check which phone WaMover shows as the source and destination. Keep both connected and follow the prompts for <a href="/android-to-iphone#wamover">Android to iPhone</a> or <a href="/iphone-to-android#wamover">iPhone to Android</a>.</li>
     </ol>
+    <p>For example, when moving from iPhone to Android, check that the iPhone appears under <strong>From</strong> and the Android phone under <strong>To</strong>. Keep the iPhone unlocked while WaMover backs up WhatsApp.</p>
+    ${desktopPreview('iphone-backup')}
     <h2 id="after">After the transfer</h2>
     <p>After WaMover finishes on the computer, finish the WhatsApp steps on the destination using the source number. Open recent and older conversations and check a few important photos, videos and voice messages. Keep the source phone intact until you’ve checked what you need. See the <a href="/faq#after-transfer">FAQ</a> if you’re unsure when the move is finished.</p>
     <h2 id="troubleshooting">Troubleshooting</h2>

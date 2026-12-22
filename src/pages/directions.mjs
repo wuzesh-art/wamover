@@ -1,5 +1,6 @@
+import { desktopPreview, previewHead } from '../desktop-preview.mjs';
 import site from '../../site.config.mjs';
-import { icon, downloadButtons, faqHtml, faqSchema, breadcrumbs, appSchema } from '../layout.mjs';
+import { downloadButtons, faqHtml, faqSchema, breadcrumbs, appSchema } from '../layout.mjs';
 import { androidBackupCredentials } from './faq.mjs';
 import { directions, highlights, supportPath, testedVersion, totals } from '../supported-data.mjs';
 
@@ -17,21 +18,18 @@ function page(d) {
   const questions = [...d.questions, faq];
   return {
     path: d.path, updated: d.updated, priority: 0.9, title: d.title, description: d.description,
+    head: previewHead,
     schema: [bc.schema, faqSchema(questions), appSchema()],
     body: `
-<section class="wm-section hero-surface" aria-labelledby="h">
-  <div class="wm-container wm-split">
+<section class="wm-section hero-surface wm-preview-hero" aria-labelledby="h">
+  <div class="wm-container wm-split wm-preview-split">
     <div class="wm-stack">
       ${bc.html}
       <h1 class="wm-hero wm-hero-sm" id="h">${d.title}</h1>
       <p class="wm-lead">${d.description}</p>
       ${downloadButtons()}
     </div>
-    <div class="wm-direction-art" aria-hidden="true">
-      <div class="wm-phone"><span>${d.from}</span>${icon('chat')}</div>
-      <div class="wm-direction-arrow">${icon('arrows')}<span>WaMover</span></div>
-      <div class="wm-phone wm-phone-new"><span>${d.to}</span>${icon('chat')}</div>
-    </div>
+    ${desktopPreview(d.screen)}
   </div>
 </section>
 
@@ -72,10 +70,10 @@ function page(d) {
 export default [
   page({
     path: '/iphone-to-android', crumb: 'iPhone to Android',
-    updated: '2026-12-21',
+    updated: '2026-12-22',
     title: 'WaMover for WhatsApp transfers from iPhone to Android',
     description: 'Explore WaMover for Windows when moving WhatsApp from iPhone to Android. Check device and chat-history questions before trying it.',
-    from: 'iPhone', to: 'Android',
+    from: 'iPhone', screen: 'copy-to-android',
     features: ['calls', 'ticks', 'receipts'], limit: 'labels',
     steps: `<ol>
       <li>Choose <strong>iPhone to Android</strong> in WaMover. ${connect} Confirm the iPhone is the source.</li>
@@ -94,10 +92,10 @@ export default [
   }),
   page({
     path: '/android-to-iphone', crumb: 'Android to iPhone',
-    updated: '2026-12-21',
+    updated: '2026-12-22',
     title: 'WaMover for WhatsApp transfers from Android to iPhone',
     description: 'Explore WaMover for Windows when moving WhatsApp from Android to iPhone. Check device and chat-history questions before trying it.',
-    from: 'Android', to: 'iPhone',
+    from: 'Android', screen: 'restore-iphone',
     features: ['quoted', 'media-gallery', 'archived'], limit: 'merge',
     steps: `<ol>
       <li>Choose <strong>Android to iPhone</strong> in WaMover. ${connect} Confirm Android is the source.</li>
