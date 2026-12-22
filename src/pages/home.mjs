@@ -1,3 +1,4 @@
+import { desktopPreview, previewHead } from '../desktop-preview.mjs';
 import site from '../../site.config.mjs';
 import { icon, downloadButtons, faqHtml, faqSchema, appSchema } from '../layout.mjs';
 import { directions, highlights, sharedRows, supportPath, testedVersion, totals } from '../supported-data.mjs';
@@ -22,11 +23,12 @@ const faqs = [
 
 export default {
   path: '/',
-  updated: '2026-12-21',
+  updated: '2026-12-22',
   priority: 1.0,
   title: 'WhatsApp Transfer Between iPhone and Android | WaMover',
   description: `Transfer WhatsApp between iPhone and Android with WaMover for Windows. See ${supported} items tested in each direction, including starred messages, voice notes and reactions.`,
-  head: `<style>
+  head: `${previewHead}
+  <style>
     .wm-root .wm-hero-section a.wm-btn[data-mac-waitlist] {
       background: none; border: 0; min-height: 36px; padding: 0;
       font-size: .9375rem; font-weight: 500; text-decoration: underline;
@@ -34,13 +36,12 @@ export default {
     @media (max-width: 879px) {
       .wm-section.wm-hero-section { padding-block: 24px; }
       .wm-hero-section .wm-split, .wm-hero-section .wm-stack { gap: 16px; }
-      .wm-hero-section .wm-split .wm-logo-stage { width: 128px; }
     }
   </style>`,
   schema: [appSchema(), faqSchema(faqs)],
   body: `
 <section class="wm-section hero-surface wm-hero-section" aria-labelledby="hero-title">
-  <div class="wm-container wm-split">
+  <div class="wm-container wm-split wm-preview-split">
     <div class="wm-stack">
       <p class="wm-eyebrow">${testedVersion}</p>
       <h1 class="wm-hero" id="hero-title">Transfer WhatsApp Between iPhone and Android</h1>
@@ -49,9 +50,7 @@ export default {
       ${downloadButtons({ showTransfers: true })}
       <p class="wm-small">${site.app.windows.requirements} · <a href="/guide#steps">How to connect your phones</a></p>
     </div>
-    <div class="wm-logo-stage">
-      <img src="/assets/img/wamover-mark-332x372.png" alt="WaMover mascot: a knitted blue crab holding a chat bubble and a phone" width="332" height="372" fetchpriority="high">
-    </div>
+    ${desktopPreview('home')}
   </div>
 </section>
 

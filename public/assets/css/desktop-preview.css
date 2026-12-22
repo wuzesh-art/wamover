@@ -1,0 +1,90 @@
+.wm-root .wm-preview {
+  min-width: 0;
+  width: 100%;
+  max-width: 760px;
+  justify-self: center;
+}
+.wm-preview-link {
+  position: relative;
+  display: block;
+  cursor: zoom-in;
+  border-radius: var(--radius-12);
+  box-shadow: 0 0 0 1px var(--line), var(--shadow-menu);
+  background: var(--canvas);
+}
+.wm-preview-link picture { display: block; border-radius: inherit; }
+.wm-root .wm-preview-link img { width: 100%; border: none; border-radius: inherit; }
+.wm-preview-expand {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-10);
+  box-shadow: var(--shadow-control);
+}
+.wm-preview-link:is(:hover, :focus-visible) .wm-preview-expand { background: var(--blue); color: var(--on-blue); }
+.wm-preview figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: .8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.wm-preview figcaption strong { color: var(--ink); font-weight: 600; }
+.wm-root .wm-preview-split { gap: clamp(28px, 4vw, 56px); }
+.wm-preview-split > .wm-stack { min-width: 0; }
+@media (min-width: 880px) {
+  .wm-root .wm-preview-split {
+    max-width: 1264px;
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  }
+}
+@media (max-width: 879px) {
+  .wm-root .wm-section.wm-preview-hero { padding-block: 30px; }
+}
+.wm-preview-dialog {
+  width: min(96vw, 131vh, 1440px);
+  max-width: 96vw;
+  max-height: 96vh;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  box-shadow: var(--shadow-dialog);
+}
+.wm-preview-dialog::backdrop { background: var(--scrim); }
+.wm-preview-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: .875rem;
+  line-height: 1.35;
+}
+.wm-preview-tools span { margin-right: auto; }
+.wm-preview-tools button {
+  flex: none;
+  padding: 8px 12px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--blue);
+  background: var(--blue-soft);
+  border: 0;
+  border-radius: var(--radius-8);
+  cursor: pointer;
+}
+.wm-preview-viewport { overflow: auto; max-height: calc(96vh - 90px); overscroll-behavior: contain; }
+.wm-preview-viewport img { width: 100%; }
+.wm-preview-viewport.is-zoomed img { width: max(160%, 1080px); max-width: none; }
+html:has(.wm-preview-dialog[open]) { overflow: hidden; }
