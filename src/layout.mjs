@@ -102,7 +102,7 @@ function footer() {
         <li><a href="/about">About</a></li><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of use</a></li></ul></div>
     </div>
     <div class="wm-footer-legal">
-      <p>© ${y} ${site.company}. WaMover is a product of ${site.company}.</p>
+      <p>© ${y} ${site.company}. WaMover is a product of <a href="https://www.gurubox.ai/">${site.company}</a>.</p>
       <p>WhatsApp is a trademark of WhatsApp LLC. iPhone is a trademark of Apple Inc. Android is a trademark of Google LLC. WaMover is not affiliated with, endorsed by, or sponsored by any of them.</p>
     </div>
   </div>
